@@ -1,0 +1,524 @@
+ScreenManager:
+    SplashScreen:
+        name: "splash"
+    LoginScreen:
+        name: "login"
+    RegisterScreen:
+        name: "register"
+    StudentHomeScreen:
+        name: "student_home"
+    ApplyLeaveScreen:
+        name: "apply_leave"
+    ApproverHomeScreen:
+        name: "approver_home"
+    DsDemoScreen:
+        name: "ds_demo"
+
+
+<SplashScreen>:
+    md_bg_color: 0.08, 0.40, 0.75, 1
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(32)
+        spacing: dp(16)
+        pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        size_hint_y: None
+        height: dp(340)
+
+        Image:
+            id: splash_logo
+            source: ""
+            size_hint: None, None
+            size: dp(150), dp(150)
+            pos_hint: {"center_x": 0.5}
+            allow_stretch: True
+
+        MDLabel:
+            text: "College Leave Portal"
+            font_style: "H5"
+            bold: True
+            halign: "center"
+            theme_text_color: "Custom"
+            text_color: 1, 1, 1, 1
+
+        MDLabel:
+            id: splash_placeholder
+            text: "Leave Request Processing & Approval"
+            font_style: "Subtitle2"
+            halign: "center"
+            theme_text_color: "Custom"
+            text_color: 0.9, 0.95, 1, 1
+
+        MDSpinner:
+            size_hint: None, None
+            size: dp(36), dp(36)
+            pos_hint: {"center_x": 0.5}
+            color: 0.96, 0.43, 0.25, 1
+            active: True
+
+
+<LoginScreen>:
+    md_bg_color: 0.96, 0.97, 0.99, 1
+    ScrollView:
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: dp(24)
+            spacing: dp(14)
+            size_hint_y: None
+            height: self.minimum_height
+
+            Image:
+                id: login_logo
+                source: ""
+                size_hint: None, None
+                size: dp(110), dp(110)
+                pos_hint: {"center_x": 0.5}
+                allow_stretch: True
+
+            MDLabel:
+                text: "College Leave System"
+                font_style: "H5"
+                bold: True
+                halign: "center"
+                size_hint_y: None
+                height: dp(36)
+
+            MDCard:
+                orientation: "vertical"
+                padding: dp(16)
+                spacing: dp(12)
+                radius: [dp(16)]
+                elevation: 2
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDTextField:
+                    id: user_id_field
+                    hint_text: "Email ID (or User ID)"
+                    mode: "rectangle"
+                    icon_left: "email"
+
+                MDTextField:
+                    id: password_field
+                    hint_text: "Password (demo: pass123)"
+                    password: True
+                    mode: "rectangle"
+                    icon_left: "lock"
+
+                MDRaisedButton:
+                    text: "LOGIN"
+                    size_hint_x: 1
+                    height: dp(46)
+                    md_bg_color: 0.08, 0.40, 0.75, 1
+                    on_release: root.do_login()
+
+                MDRaisedButton:
+                    text: "NEW USER? REGISTER WITH EMAIL"
+                    size_hint_x: 1
+                    height: dp(44)
+                    md_bg_color: 0.96, 0.43, 0.25, 1
+                    on_release: root.open_register()
+
+            MDLabel:
+                text: "Quick Demo Accounts (tap to fill):"
+                font_style: "Caption"
+                halign: "center"
+                size_hint_y: None
+                height: dp(24)
+
+            MDBoxLayout:
+                size_hint_y: None
+                height: dp(42)
+                spacing: dp(8)
+                MDRaisedButton:
+                    text: "STU001"
+                    size_hint_x: 1
+                    on_release: root.fill_demo("STU001")
+                MDRaisedButton:
+                    text: "ADV001"
+                    size_hint_x: 1
+                    on_release: root.fill_demo("ADV001")
+                MDRaisedButton:
+                    text: "HOD001"
+                    size_hint_x: 1
+                    md_bg_color: 0.96, 0.43, 0.25, 1
+                    on_release: root.fill_demo("HOD001")
+
+            MDFlatButton:
+                text: "Open DS Demo (Viva Inspector)"
+                pos_hint: {"center_x": 0.5}
+                on_release: root.open_ds_demo()
+
+
+<RegisterScreen>:
+    md_bg_color: 0.96, 0.97, 0.99, 1
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Register with Email"
+            md_bg_color: 0.08, 0.40, 0.75, 1
+            left_action_items: [["arrow-left", lambda x: root.go_login()]]
+
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: dp(20)
+                spacing: dp(12)
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDTextField:
+                    id: reg_name_field
+                    hint_text: "Full Name"
+                    mode: "rectangle"
+
+                MDTextField:
+                    id: reg_email_field
+                    hint_text: "Email ID (e.g. name@college.edu)"
+                    mode: "rectangle"
+
+                MDTextField:
+                    id: reg_password_field
+                    hint_text: "Password (min 4 characters)"
+                    password: True
+                    mode: "rectangle"
+
+                MDRaisedButton:
+                    id: reg_role_btn
+                    text: "Role: Student"
+                    size_hint_x: 1
+                    height: dp(44)
+                    on_release: root.open_role_menu(self)
+
+                MDRaisedButton:
+                    text: "REGISTER"
+                    size_hint_x: 1
+                    height: dp(48)
+                    md_bg_color: 0.96, 0.43, 0.25, 1
+                    on_release: root.do_register()
+
+
+<StudentHomeScreen>:
+    md_bg_color: 0.95, 0.96, 0.98, 1
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Student Portal"
+            md_bg_color: 0.08, 0.40, 0.75, 1
+            right_action_items:
+                [["code-braces", lambda x: root.open_ds_demo()], ["logout", lambda x: root.logout()]]
+
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: dp(12)
+            spacing: dp(8)
+
+            MDCard:
+                size_hint_y: None
+                height: dp(46)
+                padding: dp(10)
+                radius: [dp(10)]
+                md_bg_color: 0.90, 0.94, 0.99, 1
+                elevation: 0
+                MDLabel:
+                    id: student_header
+                    text: "Balance: 12/12"
+                    font_style: "Subtitle2"
+                    bold: True
+
+            MDBoxLayout:
+                size_hint_y: None
+                height: dp(36)
+                spacing: dp(4)
+                MDFlatButton:
+                    text: "All"
+                    on_release: root.set_status_filter("All")
+                MDFlatButton:
+                    text: "Pending"
+                    on_release: root.set_status_filter("Pending")
+                MDFlatButton:
+                    text: "Approved"
+                    on_release: root.set_status_filter("Approved")
+                MDFlatButton:
+                    text: "Rejected"
+                    on_release: root.set_status_filter("Rejected")
+
+            MDBoxLayout:
+                size_hint_y: None
+                height: dp(36)
+                spacing: dp(8)
+                MDRaisedButton:
+                    text: "Sort by"
+                    on_release: root.open_sort_menu(self)
+
+            MDLabel:
+                id: sort_info_lbl
+                text: ""
+                font_style: "Caption"
+                theme_text_color: "Secondary"
+                size_hint_y: None
+                height: dp(20)
+
+            ScrollView:
+                MDBoxLayout:
+                    id: student_cards_box
+                    orientation: "vertical"
+                    spacing: dp(10)
+                    padding: dp(2)
+                    size_hint_y: None
+                    height: self.minimum_height
+
+    MDFloatingActionButton:
+        icon: "plus"
+        md_bg_color: 0.96, 0.43, 0.25, 1
+        pos_hint: {"right": 0.94, "y": 0.04}
+        on_release: root.open_apply_leave()
+
+
+<ApplyLeaveScreen>:
+    md_bg_color: 0.96, 0.97, 0.99, 1
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Apply for Leave"
+            md_bg_color: 0.08, 0.40, 0.75, 1
+            left_action_items: [["arrow-left", lambda x: root.go_back()]]
+
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: dp(18)
+                spacing: dp(14)
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDRaisedButton:
+                    id: leave_type_btn
+                    text: "Leave Type: Casual"
+                    size_hint_x: 1
+                    height: dp(46)
+                    on_release: root.open_type_menu(self)
+
+                MDBoxLayout:
+                    size_hint_y: None
+                    height: dp(56)
+                    spacing: dp(8)
+                    MDTextField:
+                        id: from_date_field
+                        hint_text: "From (YYYY-MM-DD)"
+                        mode: "rectangle"
+                    MDRaisedButton:
+                        text: "PICK"
+                        size_hint_y: None
+                        height: dp(48)
+                        on_release: root.pick_date("from_date_field")
+
+                MDBoxLayout:
+                    size_hint_y: None
+                    height: dp(56)
+                    spacing: dp(8)
+                    MDTextField:
+                        id: to_date_field
+                        hint_text: "To (YYYY-MM-DD)"
+                        mode: "rectangle"
+                    MDRaisedButton:
+                        text: "PICK"
+                        size_hint_y: None
+                        height: dp(48)
+                        on_release: root.pick_date("to_date_field")
+
+                MDTextField:
+                    id: class_incharge_field
+                    hint_text: "Class Incharge Name (e.g. Prof. Priya Menon)"
+                    mode: "rectangle"
+
+                MDTextField:
+                    id: reason_field
+                    hint_text: "Reason for leave"
+                    mode: "rectangle"
+                    multiline: True
+
+                MDRaisedButton:
+                    text: "SUBMIT LEAVE REQUEST"
+                    size_hint_x: 1
+                    height: dp(48)
+                    md_bg_color: 0.96, 0.43, 0.25, 1
+                    on_release: root.submit_leave()
+
+
+<ApproverHomeScreen>:
+    md_bg_color: 0.95, 0.96, 0.98, 1
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Approver Queue"
+            md_bg_color: 0.08, 0.40, 0.75, 1
+            right_action_items:
+                [
+                ["undo", lambda x: root.do_undo()],
+                ["redo", lambda x: root.do_redo()],
+                ["code-braces", lambda x: root.open_ds_demo()],
+                ["logout", lambda x: root.logout()]
+                ]
+
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: dp(12)
+            spacing: dp(8)
+
+            MDLabel:
+                id: approver_header
+                text: ""
+                font_style: "Subtitle1"
+                bold: True
+                size_hint_y: None
+                height: dp(28)
+
+            MDBoxLayout:
+                size_hint_y: None
+                height: dp(40)
+                spacing: dp(8)
+                MDLabel:
+                    text: "Medical Priority Heap:"
+                    font_style: "Body2"
+                MDSwitch:
+                    active: True
+                    on_active: root.toggle_queue_mode(self.active)
+
+            MDBoxLayout:
+                size_hint_y: None
+                height: dp(36)
+                spacing: dp(8)
+                MDRaisedButton:
+                    text: "Sort by"
+                    on_release: root.open_sort_menu(self)
+
+            MDLabel:
+                id: queue_mode_lbl
+                text: ""
+                font_style: "Caption"
+                theme_text_color: "Secondary"
+                size_hint_y: None
+                height: dp(20)
+
+            MDCard:
+                id: hod_stats_card
+                size_hint_y: None
+                height: dp(105)
+                padding: dp(10)
+                radius: [dp(12)]
+                md_bg_color: 0.90, 0.94, 0.99, 1
+                elevation: 1
+                MDLabel:
+                    id: hod_stats_lbl
+                    text: ""
+                    font_style: "Caption"
+
+            ScrollView:
+                MDBoxLayout:
+                    id: approver_cards_box
+                    orientation: "vertical"
+                    spacing: dp(10)
+                    padding: dp(2)
+                    size_hint_y: None
+                    height: self.minimum_height
+
+
+<DsDemoScreen>:
+    md_bg_color: 0.95, 0.96, 0.98, 1
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "DS & Algo Live Demo"
+            md_bg_color: 0.08, 0.40, 0.75, 1
+            left_action_items: [["arrow-left", lambda x: root.go_back()]]
+            right_action_items: [["refresh", lambda x: root.refresh_demo()]]
+
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: dp(14)
+                spacing: dp(12)
+                size_hint_y: None
+                height: self.minimum_height
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: dp(12)
+                    radius: [dp(12)]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "1. Priority Queue (heapq Min-Heap)"
+                        font_style: "Subtitle2"
+                        bold: True
+                        size_hint_y: None
+                        height: dp(24)
+                    MDLabel:
+                        id: demo_heap_lbl
+                        text: ""
+                        font_style: "Caption"
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: dp(12)
+                    radius: [dp(12)]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "2. FIFO Queue (collections.deque)"
+                        font_style: "Subtitle2"
+                        bold: True
+                        size_hint_y: None
+                        height: dp(24)
+                    MDLabel:
+                        id: demo_fifo_lbl
+                        text: ""
+                        font_style: "Caption"
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: dp(12)
+                    radius: [dp(12)]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "3. Stacks (Undo / Redo / Recently Viewed)"
+                        font_style: "Subtitle2"
+                        bold: True
+                        size_hint_y: None
+                        height: dp(24)
+                    MDLabel:
+                        id: demo_stacks_lbl
+                        text: ""
+                        font_style: "Caption"
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)
+
+                MDCard:
+                    orientation: "vertical"
+                    padding: dp(12)
+                    radius: [dp(12)]
+                    size_hint_y: None
+                    height: self.minimum_height
+                    MDLabel:
+                        text: "4. Singly Linked List (ApprovalChain)"
+                        font_style: "Subtitle2"
+                        bold: True
+                        size_hint_y: None
+                        height: dp(24)
+                    MDLabel:
+                        id: demo_chain_lbl
+                        text: ""
+                        font_style: "Caption"
+                        size_hint_y: None
+                        height: self.texture_size[1] + dp(8)
